@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join me in Turf Rush</title>
+<meta property="og:title" content="Join my Turf Rush party">
+<meta property="og:description" content="Fast 75-second paint battles. Tap to join my squad.">
+<style>
+  :root { --ink: #2a1b4d; --pink: #ff3d6e; --bg: #fff4fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: linear-gradient(160deg, #ffe0f0, #e0ecff); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+  .card { width: min(420px, calc(100vw - 32px)); background: #fff; border-radius: 24px; padding: 28px 22px;
+          box-shadow: 0 10px 40px rgba(42, 27, 77, .18); text-align: center; }
+  h1 { margin: 0 0 6px; font-size: 28px; }
+  p { margin: 6px 0 18px; line-height: 1.4; }
+  a.btn { display: block; padding: 16px; border-radius: 16px; font-weight: 700; font-size: 18px; text-decoration: none; margin-top: 12px; }
+  .go { background: var(--pink); color: #fff; }
+  .alt { background: #f1ecff; color: var(--ink); }
+  .codes { margin-top: 18px; font-size: 14px; opacity: .8; }
+  .codes b { font-size: 18px; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Join my squad</h1>
+  <p>Your friend wants you in their Turf Rush party. Tap below to open the game and join them.</p>
+  <a class="btn go" id="open" href="#">Open Turf Rush</a>
+  <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.TurfRush">Get it on Google Play</a>
+  <div class="codes" id="codes"></div>
+</div>
+<script>
+  // only letters and digits ever reach the link (codes are 5-6 characters)
+  var q = new URLSearchParams(location.search);
+  var clean = function (v) { return (v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); };
+  var p = clean(q.get("p")), f = clean(q.get("f"));
+  var path = "join?p=" + p + "&f=" + f;
+  var store = "https://play.google.com/store/apps/details?id=com.TurfRush";
+  var link = /Android/i.test(navigator.userAgent)
+    ? "intent://" + path + "#Intent;scheme=turfrush;package=com.TurfRush;S.browser_fallback_url=" + encodeURIComponent(store) + ";end"
+    : "turfrush://" + path;
+  document.getElementById("open").href = link;
+  var c = [];
+  if (p) c.push("Party code <b>" + p + "</b>");
+  if (f) c.push("Friend code <b>" + f + "</b>");
+  if (c.length) document.getElementById("codes").innerHTML = "Or type it in the game:<br>" + c.join("<br>");
+  if (p || f) setTimeout(function () { location.href = link; }, 300);
+</script>
+</body>
+</html>
